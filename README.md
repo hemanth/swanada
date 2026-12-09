@@ -1,5 +1,7 @@
 # swanada (स्वनद)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2611.13814-b31b1b.svg)](https://arxiv.org/abs/2611.13814)
+
 In-browser, Node.js, and Python 16,000 Hz multilingual speech-to-text (STT) for Classical Sanskrit (`sa`), Indian English (`en`), and ten Indic languages (`hi`, `kn`, `mr`, `bn`, `ta`, `te`, `ml`, `gu`, `pa`, `or`) powered by **capability-routed dual-tier Conformer-CTC INT8 models** (`25.35 MiB` Mobile Conformer-Small for phones/tablets + `177.4 MiB` Studio Conformer-Large for desktop/servers), **`< 1 ms` 12-Way Automatic Language Detection (`lid.bin`, `396 KiB`)**, and **Voronoi `+EN` Latin code-switching** running 100% client-side via ONNX/WASM with zero cloud or server dependencies.
 
 ```bash
@@ -161,3 +163,21 @@ Quantized INT8 model weights, 24 native-script `.bin` CTC heads, and `lid.bin` 1
 ## License
 
 MIT © [Hemanth HM](https://h3manth.com)
+
+## Citation
+
+If you use **Swanada** in your research, please cite:
+
+```bibtex
+@article{hemanth2026swanada,
+  title={Swanada: Split-Encoder Capability-Routed Conformer CTC and Sub-30 MB On-Device Speech Recognition Across Twelve Scripts},
+  author={Hemanth HM},
+  journal={arXiv preprint arXiv:2611.13814},
+  year={2026},
+  eprint={2611.13814},
+  archivePrefix={arXiv},
+  primaryClass={cs.SD},
+  doi={10.48550/arXiv.2611.13814},
+  url={https://arxiv.org/abs/2611.13814}
+}
+```
