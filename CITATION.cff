@@ -5,6 +5,7 @@ title: "Swanada: Split-Encoder Capability-Routed Conformer CTC and Sub-30 MB On-
 authors:
   - family-names: "HM"
     given-names: "Hemanth"
+    orcid: "https://orcid.org/0009-0003-9848-1155"
 repository-code: "https://github.com/hemanth/swanada"
 url: "https://arxiv.org/abs/2611.13814"
 date-released: "2026-11-10"
@@ -14,6 +15,7 @@ preferred-citation:
   authors:
     - family-names: "HM"
       given-names: "Hemanth"
+      orcid: "https://orcid.org/0009-0003-9848-1155"
   year: 2026
   journal: "arXiv preprint arXiv:2611.13814"
   doi: "10.48550/arXiv.2611.13814"
