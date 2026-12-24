@@ -164,22 +164,28 @@
     }
     .badges {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      gap: 6px 12px;
       flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .badges a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .badges a:hover {
+      color: var(--signal);
     }
     .badge {
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 500;
-      padding: 4px 10px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 4px;
-      color: var(--ink);
+      color: var(--ink-muted);
     }
     .badge.ok {
-      background: var(--ok-soft);
-      border-color: var(--ok);
       color: var(--ok);
     }
 
@@ -700,11 +706,14 @@
           <h1>Swanada <span>स्वनद</span></h1>
         </div>
         <div class="badges">
-          <span class="badge">16 kHz CONFORMER-CTC INT8</span>
-          <span class="badge" id="wasmHeaderBadge">WASM SIMD 4 THREADS</span>
-          <span class="badge" id="cacheBadge">CACHE PENDING</span>
-          <a href="https://github.com/hemanth/swanada" target="_blank" rel="noopener noreferrer" class="badge">GITHUB</a>
-          <a href="https://huggingface.co/gnumanth/swanada" target="_blank" rel="noopener noreferrer" class="badge">HUGGING FACE</a>
+          <span class="badge">16 kHz Conformer-CTC Int8</span>
+          <span aria-hidden="true">·</span>
+          <span class="badge" id="wasmHeaderBadge">WASM SIMD 4T</span>
+          <span aria-hidden="true">·</span>
+          <span class="badge" id="cacheBadge">Cache pending</span>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/hemanth/swanada" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://huggingface.co/gnumanth/swanada" target="_blank" rel="noopener noreferrer">Hugging Face</a>
         </div>
       </div>
     </header>
@@ -723,7 +732,7 @@
       <!-- Column 1: Input & Controls -->
       <div class="panel">
         <div class="panel-title">
-          <span>Target Language (Auto-LID + 12 Indic)</span>
+          <span>Language</span>
           <span id="activeLangCode" style="color: var(--ink)">sa</span>
         </div>
         <div class="lang-tabs" id="langTabs">
@@ -782,7 +791,7 @@
         </div>
 
         <div class="panel-title">
-          <span>Audio Input Mode</span>
+          <span>Audio Input</span>
           <span class="transcript-actions">
             <button type="button" class="copy-btn" id="codeSwitchBtn" title="Frame-level bilingual Indic + English Latin code-switching decoder" aria-pressed="false">+EN Latin: OFF</button>
             <button type="button" class="copy-btn copied" id="denoiseBtn" title="Toggle multi-stage 80Hz HPF + 50/60Hz Hum Notch + Ephraim-Malah Spectral Wiener Noise Cancellation" aria-pressed="true">ANC + Wiener: ON</button>
@@ -799,13 +808,13 @@
 
           <div class="drop-zone" id="dropZone">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <p><strong>Drop audio file here</strong> or click to upload</p>
-            <p style="font-size: 11px; margin-top: 4px; color: var(--ink-faint);">WAV, MP3, M4A, OGG, FLAC, WEBM (Auto-resampled to 16 kHz)</p>
+            <p><strong>Drop audio</strong> or click to upload</p>
+            <p style="font-size: 11px; margin-top: 4px; color: var(--ink-faint);">WAV, MP3, M4A, OGG, FLAC, WebM · 16 kHz</p>
             <input type="file" id="fileInput" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a,.webm,.aac" style="display: none;" />
           </div>
 
           <div class="presets-wrap">
-            <div class="presets-label">Preset Evaluation Utterances</div>
+            <div class="presets-label">Presets</div>
             <div class="chips" id="presetChips">
               <!-- Dynamically populated per language -->
             </div>
@@ -817,7 +826,7 @@
       <div class="panel output-panel">
         <div class="out-wave-group">
           <div class="panel-title">
-            <span>Oscilloscope &amp; Waveform Trace</span>
+            <span>Waveform</span>
             <span class="transcript-actions" style="font-size: 11px; color: var(--ink-muted);">
               <span id="snrBadge">SNR --</span>
               <span>·</span>
@@ -831,7 +840,7 @@
 
         <div class="out-transcript-group" id="transcriptSection">
           <div class="panel-title">
-            <span>Live Transcription Display</span>
+            <span>Transcript</span>
             <span class="transcript-actions">
               <span id="liveBadge" style="font-size: 11px; color: var(--ink-muted);">Idle</span>
               <button type="button" class="copy-btn" id="copyIastBtn" title="Copy Roman IAST transliteration" aria-label="Copy Roman IAST transliteration" style="display: none;" disabled>Copy IAST</button>
@@ -840,7 +849,7 @@
           </div>
           <div class="transcription-wrap" id="transcriptionWrap" aria-live="polite">
             <div id="transcriptionBox">
-              <span class="placeholder-text" id="placeholder">Click "Record Mic", drop an audio clip, or select a preset utterance to begin transcription.</span>
+              <span class="placeholder-text" id="placeholder">Record, drop audio, or pick a preset.</span>
               <span class="committed-text" id="committedText"></span>
               <span class="volatile-text" id="volatileText"></span>
             </div>
